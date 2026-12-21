@@ -1,49 +1,10 @@
-<!DOCTYPE html>
-<html>
-<head>
-<meta charset="UTF-8">
-<title>Archer_Hero</title>
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
-
-<meta name="generator" content="Construct 3">
-<link rel="manifest" href="appmanifest.json">
-<link rel="stylesheet" href="style.css">
-</head>
-<body style="overflow:hidden; background-color: black;">
-
-	<div id="fb-root"></div>
-
-	<script src="scripts/supportcheck.js"></script>
-	<script src="scripts/offlineclient.js" type="module"></script>
-	<script src="scripts/main.js" type="module"></script>
-	<script src="scripts/register-sw.js" type="module"></script>
-
-	<!-- FINAL FIX SCRIPT: RESIZE INTERNAL RESOLUTION -->
-	<script>
-		function resizeGame() {
-			var canvas = document.querySelector("canvas");
-			if (canvas) {
-				// Step 1: Screen ka size lo
-				var screenWidth = window.innerWidth;
-				var screenHeight = window.innerHeight;
-
-				// Step 2: Canvas ke andar ka size update karo (Ye click theek karega)
-				canvas.width = screenWidth;
-				canvas.height = screenHeight;
-
-				// Step 3: Canvas ka bahar ka style set karo
-				canvas.style.width = screenWidth + "px";
-				canvas.style.height = screenHeight + "px";
-			}
-		}
-
-		// Game load hone par aur screen ghumne par size update karo
-		window.addEventListener('resize', resizeGame);
-		window.addEventListener('load', function() {
-			setTimeout(resizeGame, 100); // Thoda ruk ke, taaki game load ho jaye
-			setTimeout(resizeGame, 500);
-			setInterval(resizeGame, 1000); // Har 1 second check karo (Backup)
-		});
-	</script>
-</body>
-</html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#10191f">
+<title>Archer Hero</title><link rel="manifest" href="appmanifest.json"><link rel="icon" href="icons/icon-256.png">
+<link rel="stylesheet" href="hub-player.css"></head>
+<body><main id="player" data-game="archerheron" data-orientation="landscape">
+<iframe id="game" title="Archer Hero" allow="autoplay" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer"></iframe>
+<div id="loading" role="status"><p id="game-status">Loading game…</p><button id="retry" hidden>Retry</button></div>
+</main><script src="hub-player.js"></script></body></html>
